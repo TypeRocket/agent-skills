@@ -20,6 +20,8 @@ description: Build or update TypeRocket v7 Page Builder components and reusable 
 
 Read [Component implementation](references/component.md) for a v7 class and view example, registration, field paths, and Pro boundaries.
 
+Use the companion [`typerocket-v7-admin-ui` skill](../typerocket-v7-admin-ui/SKILL.md) for visual options such as palette and alignment, and for laying out related fields within a tab.
+
 ## Verify in the editor and on the page
 
 Add two instances of the section and confirm switching tabs in one instance leaves the other instance's controls in place. Save, reload, and check that each instance keeps its own values. For CTA Repeaters, test zero, one, and multiple buttons, reordering, the editor limit when configured, and save and reload. Test any Pro actions you use, such as cloning. Check the picker thumbnail and the frontend with and without optional media and calls to action. For existing sections, test a record saved before the change.

@@ -29,6 +29,8 @@ For new TypeRocket application code, check the relevant guide and installed API 
 - [Custom resources](references/custom-resources.md) for custom tables, migrations, and the Pro admin workflow.
 - [Requests and routes](references/http.md) for application endpoints, REST, and typed controller dependencies.
 - [Jobs and queues](references/jobs.md) for scheduling work after a successful save.
+- For public inquiry forms, use the companion [`typerocket-v7-frontend-forms` skill](../typerocket-v7-frontend-forms/SKILL.md).
+- For visual field choices and responsive form layouts, use the companion [`typerocket-v7-admin-ui` skill](../typerocket-v7-admin-ui/SKILL.md).
 - For Builder sections and thumbnails, use the companion `typerocket-v7-page-builder` and `typerocket-v7-builder-tiles` skills.
 
 ## When the feature requires Pro

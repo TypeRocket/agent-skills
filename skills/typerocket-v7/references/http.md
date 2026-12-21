@@ -3,8 +3,9 @@
 Choose the entry point that owns the interaction.
 
 - **Existing WordPress editor.** Add fields to the form and use its save path. Opening a second form or building a separate endpoint changes how WordPress and other plugins participate in the save.
-- **Application URL.** Use `tr_route()` and map the specific HTTP method and path to a TypeRocket controller. Use the application's `routes/public.php` or the `typerocket_routes` hook from its plugin or theme. Confirm routing is enabled. Name a route if forms or links will reference it and use `useRoute()` for the form action.
+- **Application URL.** Use `tr_route()` and map the specific HTTP method and path to a TypeRocket controller. Use the application's `routes/public.php` or the `typerocket_routes` hook from its plugin or theme. Confirm routing is enabled. Name a route if forms or links will reference it and use `toRoute()` for the form action.
 - **Browser working with a TypeRocket resource.** Check its existing TypeRocket REST registration and use `tr_form(...)->useRest()` when it should submit there. The resource ID and HTTP method select the action. If a post type or taxonomy was registered outside TypeRocket, the REST guide shows its explicit registry mapping. Check the existing controller before adding a second entry point.
+- **Public inquiry or contact form.** Use the companion [`typerocket-v7-frontend-forms` skill](../../typerocket-v7-frontend-forms/SKILL.md) for the storage decision, validation, honeypot, and cache exclusions.
 - **WordPress REST or rewrite contract.** Keep WordPress REST routes for existing clients or integrations that expect them. `setRest()` on a post type or taxonomy enables WordPress REST exposure. TypeRocket REST is a separate resource API. WordPress rewrites remain useful when an existing content URL only needs to map to WordPress query variables.
 
 [Routes](https://typerocket.com/docs/v7/routes/) · [Routes from plugins and themes](https://typerocket.com/docs/v7/routes/#section-routes-for-plugins-themes) · [TypeRocket REST API](https://typerocket.com/docs/v7/rest-api/)

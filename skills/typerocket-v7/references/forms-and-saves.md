@@ -17,6 +17,8 @@ Check the current form and TypeRocket field catalog before creating custom HTML 
 
 Use a Repeater when each item has the same fields and the editor can choose the order or how many items to add. Examples include a hero's one or two buttons (label and URL), social links (network and URL), and speakers (name, photo, and slides). An upper limit such as `setLimit(2)` keeps the editor within the design. Two button styles can follow row order, or use a style field per row when the style should move with the item. Keep individual settings such as a section anchor as single fields. [Repeaters](https://typerocket.com/docs/v7/field-types/#section-repeaters)
 
+Use native tabs in each row when editors need separate areas for primary and secondary settings. Build the tabs from the same form, and pass the tabs object directly to `setFields()` or into a fieldset within it. Follow the [admin UI skill’s tabbed button example](../../typerocket-v7-admin-ui/SKILL.md#put-tabs-inside-a-repeater-row).
+
 ## Preserve grouped and nested data
 
 A group defines the input path and the shape saved by the model. Set the form group before creating fields, then check whether the field has a group of its own. A Repeater inserts generated row keys at each nested level. Trace the rendered field name through the request, the actual fields array received by the save handler, the stored value, and the next render. Build validator paths relative to the array being validated, which may already start inside a group.

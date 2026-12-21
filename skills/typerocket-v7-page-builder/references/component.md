@@ -66,6 +66,8 @@ Choose a Repeater when each item has the same fields and editors should be able 
 
 The Buttons Repeater saves rows under `$data['buttons']` in the component, each with a `label` and `url`. Use the saved row order and skip incomplete or unusable links. The editor limit controls the UI. Validate the submitted row count if the maximum is also a backend requirement. When converting a field already in use, migrate the saved values or keep a compatible read path and verify that existing sections still open with their buttons intact. [Repeaters](https://typerocket.com/docs/v7/field-types/#section-repeaters)
 
+When a button has several settings, put tabs within the Repeater row as well. Keep label and URL in Content, visual controls such as color and size in Design, and behavior such as opening a new tab in Advanced. Build the row tabs from `$this->form()` and place the Repeater in the component’s Calls to Action tab. [Tabbed button implementation](../../typerocket-v7-admin-ui/SKILL.md#put-tabs-inside-a-repeater-row)
+
 ## Render the section
 
 Resolve the dot name against `paths.views`. The standard Composer root starter uses `resources/views/visuals/builder/feature-section.php` for this view. TypeRocket.com configures its views under the theme's `views/` directory instead. Use the actual configuration for the application. [Views](https://typerocket.com/docs/v7/views/)
