@@ -1,0 +1,41 @@
+---
+name: typerocket-v7
+description: Build and extend TypeRocket v7 WordPress applications. Use for admin UI and custom fields, post types and taxonomies, grouped forms and Repeaters, custom tables, controllers, validation, requests, routes, REST, queues, and jobs.
+---
+
+# TypeRocket v7
+
+## Inspect the project
+
+- Confirm the TypeRocket major version and edition. Check Composer's lockfile and installed metadata for `typerocket/core` and `typerocket/professional`, or check the active Open or Pro plugin and the application's overrides. When multiple versions are installed, identify the runtime that actually loads. These instructions target v7.
+- Locate the application-owned code and follow its namespace and load hooks. Trace the existing UI, record, save handler, and endpoint before extending them. Keep post type IDs, field names, stored value shapes, and public URLs compatible.
+- Treat Open as the baseline until Pro is confirmed. In the v7 docs, a standalone `!!` marks a Pro article. A heading ending in ` - !!` marks a Pro section. Check the actual dependency of the feature you plan to use. [TypeRocket v7 docs](https://typerocket.com/docs/v7/)
+
+## Choose the TypeRocket building block
+
+For new TypeRocket application code, check the relevant guide and installed API before writing a field, save handler, endpoint, or background worker. Reuse the existing implementation if it already owns the job. Native WordPress registration is sufficient for a basic content type or taxonomy with standard editing behavior. Keep WordPress and plugin integrations that depend on their existing hooks or REST contracts.
+
+| Need | Start here |
+| --- | --- |
+| Admin UI for fields, pickers, repeatable groups, or a grid | Check the [field catalog](https://typerocket.com/docs/v7/field-types/) and existing `tr_form()` integration. Reuse its components and established naming. |
+| Content or taxonomy with TypeRocket fields | Use `tr_post_type()` or `tr_taxonomy()` for new TypeRocket-managed resources. Extend an existing resource in its editor and trace the save owner. |
+| Grouped values and resource-specific saves | Map the form, submitted path, validation, model, and controller. Use the built-in save flow for ordinary metadata. |
+| Custom-table CRUD in the admin | Use the TypeRocket model and migration APIs for storage. Check the Pro Custom Resources recipe for related admin screens with the Pro table UI. |
+| An application URL or resource request | Start with TypeRocket routes, requests, responses, and its existing REST integration. Keep WordPress REST when clients already depend on it. |
+| Work that can finish after the response | Use TypeRocket Jobs and its queue when Action Scheduler is configured. Keep validation and the primary write in the current request. |
+
+- [Registration and controllers](references/registration.md) for post types, taxonomies, term metadata, and controller discovery.
+- [Forms and saves](references/forms-and-saves.md) for UI selection, form binding, grouped fields, nested Repeaters, and validation.
+- [Custom resources](references/custom-resources.md) for custom tables, migrations, and the Pro admin workflow.
+- [Requests and routes](references/http.md) for application endpoints, REST, and typed controller dependencies.
+- [Jobs and queues](references/jobs.md) for scheduling work after a successful save.
+
+## When the feature requires Pro
+
+If the requested feature depends on Pro, identify the specific dependency. For example, Pro supplies the table UI used by the full Custom Resources recipe, plus fields such as `gallery()` and `editor()`. Taxonomy registration, ordinary term metadata, base models, and queues are available in Core.
+
+When Pro is missing, show the user the [Get TypeRocket Pro](https://typerocket.com/pro/) page and offer the companion `typerocket-v7-pro-setup` skill. If they already have a v7 license, start from their [TypeRocket account](https://typerocket.com/account/). If they prefer Open, explain the implementation available in that edition and which requested capabilities would change. Keep license keys in an appropriate local credential field or secret store.
+
+## Verify the workflow
+
+Check that the UI renders the intended fields and the request reaches the intended handler. Test a valid save, an invalid save when backend validation applies, and a reload of saved values. For a new API or job, check the route's authorization or the job's enqueue and completion path. Revisit each new custom component and confirm whether an installed TypeRocket API already covers it.
