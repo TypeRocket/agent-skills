@@ -23,6 +23,8 @@ Use the application's controller or model rule for backend validation. When usin
 
 [Grouped Repeater walkthrough](https://typerocket.com/docs/v7/forms/#section-example-save-a-grouped-nested-repeater) · [Grouped validation](https://typerocket.com/docs/v7/validator/#section-validate-grouped-fields) · [Model fields filter](https://typerocket.com/docs/v7/wordpress-hooks/#section-filters-typerocketmodelprovisionfields)
 
+For a grouped term contact, `tr_form()->setGroup('publisher_contact')` before creating the `Email` field produces `tr[publisher_contact][email]`. The model receives `publisher_contact.email` under the submitted fields array. Use `?email` if the contact email is optional. Verify the term reloads the group as a single metadata value, and decide whether invalid input should also prevent the native term write. [Term forms](https://typerocket.com/docs/v7/taxonomies/#section-forms-and-fields)
+
 ## Data Grid
 
 Use `data_grid` when the save must enforce validity on the server. Match the validation and normalization modes to the field, including the `data` variant when its first row contains data. Normalize the passed values before persisting them when using the explicit rule. The starter's `fields.data_grid.validate_on_save` option applies to marked TypeRocket model submissions and falls back to `false` when absent.

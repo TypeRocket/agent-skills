@@ -22,6 +22,8 @@ Use a taxonomy for classification. Use a term field when the value describes the
 
 For a taxonomy that needs its own validation or persistence behavior, use a `WPTermController` and term model or integrate with the project's existing handlers. `setHandler()` and `setModelClass()` let a TypeRocket taxonomy map those classes explicitly. On a verified term save, the responder calls `update()` with the term ID and falls back to `WPTermController` when the registered controller does not resolve. Test both adding and editing a term, and check that its fields and relationships reload.
 
+On the native WordPress term screens, WordPress inserts or updates the term before the TypeRocket term responder saves metadata. Controller validation can reject the metadata and leave the term write in place. If invalid grouped fields must prevent the entire operation, validate before the native write as well. Scope that check to the taxonomy, the verified form, and its add or edit action. Test the AJAX add form separately from the edit form.
+
 [Taxonomy forms and fields](https://typerocket.com/docs/v7/taxonomies/#section-forms-and-fields) · [Term controller](https://typerocket.com/docs/v7/controllers/#section-term-controller)
 
 ## Trace the save

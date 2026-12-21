@@ -1,6 +1,6 @@
 # Add TypeRocket Pro with Composer
 
-Work in the existing TypeRocket application's directory with `composer.json`, including for an MU install. Verify that the user's v7 license has Composer access. Use the Pro plugin ZIP on a regular plugin install. For a new Composer project, follow the starter install guide first.
+Work in the existing TypeRocket application's directory with `composer.json`, including for an MU install. Verify that the user's v7 license has Composer access. Use the Pro plugin ZIP on a regular plugin install. For a new Composer root project, use `typerocket-v7-root-setup` or the starter install guide first. Confirm WordPress can boot before publishing the Pro extension.
 
 ## Set up repository access
 
@@ -42,6 +42,6 @@ composer require 'typerocket/professional:^7.0'
 php galaxy extension:publish typerocket/professional
 ```
 
-The publish step can add application files and update its form subclass, so review the configured destinations and resulting changes. Preserve existing overrides. Check Composer's installed version and lockfile, then boot the application and exercise the requested Pro feature. If the download is blocked, check the authorization host, site hostname, and whether the v7 license has an available activation. Work with the existing license configuration and keep the key out of diagnostics.
+The publish step can add application files and update its form subclass, so review the configured destinations and resulting changes. Preserve existing overrides. Check Composer's installed version and lockfile, then boot the application and exercise the requested Pro feature. A directory under `vendor/` can be left over from another install. Use installed Composer metadata and a runtime feature check to confirm Pro is loaded. To verify a real download, use `composer --no-cache install --prefer-dist --no-interaction` in a fresh sandbox or release directory with the lockfile and the deploy environment's auth. If the download is blocked, check the authorization host, site hostname, and whether the v7 license has an available activation. Work with the existing license configuration and keep the key out of diagnostics.
 
 [v7 Composer install](https://typerocket.com/docs/v7/install-via-composer/) · [v6 to v7 upgrade](https://typerocket.com/docs/v7/upgrade-guide-v6-to-v7/)

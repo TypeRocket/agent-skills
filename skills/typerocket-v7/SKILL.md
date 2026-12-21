@@ -7,7 +7,7 @@ description: Build and extend TypeRocket v7 WordPress applications. Use for admi
 
 ## Inspect the project
 
-- Confirm the TypeRocket major version and edition. Check Composer's lockfile and installed metadata for `typerocket/core` and `typerocket/professional`, or check the active Open or Pro plugin and the application's overrides. When multiple versions are installed, identify the runtime that actually loads. These instructions target v7.
+- Confirm the TypeRocket major version and edition. Check Composer's lockfile and installed metadata for `typerocket/core` and `typerocket/professional`, or check the active Open or Pro plugin and the application's overrides. When multiple versions are installed, identify the runtime that actually loads. These instructions target v7. For a fresh Composer root site or isolated sandbox, use the companion `typerocket-v7-root-setup` skill.
 - Locate the application-owned code and follow its namespace and load hooks. Trace the existing UI, record, save handler, and endpoint before extending them. Keep post type IDs, field names, stored value shapes, and public URLs compatible.
 - Treat Open as the baseline until Pro is confirmed. In the v7 docs, a standalone `!!` marks a Pro article. A heading ending in ` - !!` marks a Pro section. Check the actual dependency of the feature you plan to use. [TypeRocket v7 docs](https://typerocket.com/docs/v7/)
 
@@ -29,6 +29,7 @@ For new TypeRocket application code, check the relevant guide and installed API 
 - [Custom resources](references/custom-resources.md) for custom tables, migrations, and the Pro admin workflow.
 - [Requests and routes](references/http.md) for application endpoints, REST, and typed controller dependencies.
 - [Jobs and queues](references/jobs.md) for scheduling work after a successful save.
+- For Builder sections and thumbnails, use the companion `typerocket-v7-page-builder` and `typerocket-v7-builder-tiles` skills.
 
 ## When the feature requires Pro
 
