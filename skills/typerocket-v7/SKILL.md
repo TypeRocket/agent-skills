@@ -27,10 +27,11 @@ For new TypeRocket application code, check the relevant guide and installed API 
 
 - When the site already runs TypeRocket as a WordPress plugin and the feature belongs to your plugin or theme, use [`typerocket-v7-companion-plugin`](../typerocket-v7-companion-plugin/SKILL.md) for class bindings, custom-table admin pages, and migration hooks.
 - [Registration and controllers](references/registration.md) for post types, taxonomies, term metadata, and controller discovery.
+- For editor-managed lists, optional repeated items, or mixed component rows, use [`typerocket-v7-repeatable-fields`](../typerocket-v7-repeatable-fields/SKILL.md) to choose and configure a Repeater or Matrix.
 - [Forms and saves](references/forms-and-saves.md) for UI selection, form binding, grouped fields, nested Repeaters, and validation.
 - [Custom resources](references/custom-resources.md) for custom tables, migrations, and the Pro admin workflow.
 - [Requests and routes](references/http.md) for application endpoints, REST, and typed controller dependencies.
-- [Jobs and queues](references/jobs.md) for scheduling work after a successful save.
+- Use [`typerocket-v7-background-jobs`](../typerocket-v7-background-jobs/SKILL.md) for background work and external integrations. See [jobs and queues](references/jobs.md) for the registration basics.
 - For public inquiry forms, use the companion `typerocket-v7-frontend-forms` skill when installed. [Frontend forms](https://typerocket.com/docs/v7/front-end-mode/#section-front-end-forms)
 - For visual field choices and responsive form layouts, use the companion `typerocket-v7-admin-ui` skill when installed. [Fields](https://typerocket.com/docs/v7/field-types/)
 - For Builder sections and thumbnails, use the companion `typerocket-v7-page-builder` and `typerocket-v7-builder-tiles` skills.

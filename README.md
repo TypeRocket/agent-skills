@@ -54,7 +54,9 @@ Choose the project that owns the feature. In a theme, use its `functions.php` or
 | Install or activate licensed Pro through WordPress or Composer | [`typerocket-v7-pro-setup`](skills/typerocket-v7-pro-setup/SKILL.md) |
 | Build a Page Builder section with editable fields and a separate PHP view | [`typerocket-v7-page-builder`](skills/typerocket-v7-page-builder/SKILL.md) |
 | Create grayscale thumbnails for the Builder picker | [`typerocket-v7-builder-tiles`](skills/typerocket-v7-builder-tiles/SKILL.md) |
+| Decide whether repeating items need a Repeater, Matrix, or Builder | [`typerocket-v7-repeatable-fields`](skills/typerocket-v7-repeatable-fields/SKILL.md) |
 | Design an admin form with visual choices, tabbed Repeater rows, and responsive layouts | [`typerocket-v7-admin-ui`](skills/typerocket-v7-admin-ui/SKILL.md) |
+| Run background jobs after a save, sync an external service, or process a bulk task | [`typerocket-v7-background-jobs`](skills/typerocket-v7-background-jobs/SKILL.md) |
 | Build a public contact, inquiry, or booking form with server validation and an agreed storage workflow | [`typerocket-v7-frontend-forms`](skills/typerocket-v7-frontend-forms/SKILL.md) |
 
 For Pro setup, enter credentials in WordPress or private Composer authentication as directed by the skill. Keep license keys out of prompts and committed files.
