@@ -8,7 +8,8 @@ description: Build and extend TypeRocket v7 WordPress applications. Use for admi
 ## Inspect the project
 
 - Confirm the TypeRocket major version and edition. Check Composer's lockfile and installed metadata for `typerocket/core` and `typerocket/professional`, or check the active Open or Pro plugin and the application's overrides. When multiple versions are installed, identify the runtime that actually loads. These instructions target v7. For a fresh Composer root site or isolated sandbox, use the companion `typerocket-v7-root-setup` skill.
-- Locate the application-owned code and follow its namespace and load hooks. Trace the existing UI, record, save handler, and endpoint before extending them. Keep post type IDs, field names, stored value shapes, and public URLs compatible.
+- Identify whether a WordPress theme, a WordPress plugin, or the Composer root application owns the feature. Locate its code and follow its namespace and load hooks. [Project layout and bootstraps](references/project-layout.md)
+- Trace the existing UI, record, save handler, and endpoint before extending them. Keep post type IDs, field names, stored value shapes, and public URLs compatible.
 - Treat Open as the baseline until Pro is confirmed. In the v7 docs, a standalone `!!` marks a Pro article. A heading ending in ` - !!` marks a Pro section. Check the actual dependency of the feature you plan to use. [TypeRocket v7 docs](https://typerocket.com/docs/v7/)
 
 ## Choose the TypeRocket building block
@@ -24,13 +25,14 @@ For new TypeRocket application code, check the relevant guide and installed API 
 | An application URL or resource request | Start with TypeRocket routes, requests, responses, and its existing REST integration. Keep WordPress REST when clients already depend on it. |
 | Work that can finish after the response | Use TypeRocket Jobs and its queue when Action Scheduler is configured. Keep validation and the primary write in the current request. |
 
+- When the site already runs TypeRocket as a WordPress plugin and the feature belongs to your plugin or theme, use [`typerocket-v7-companion-plugin`](../typerocket-v7-companion-plugin/SKILL.md) for class bindings, custom-table admin pages, and migration hooks.
 - [Registration and controllers](references/registration.md) for post types, taxonomies, term metadata, and controller discovery.
 - [Forms and saves](references/forms-and-saves.md) for UI selection, form binding, grouped fields, nested Repeaters, and validation.
 - [Custom resources](references/custom-resources.md) for custom tables, migrations, and the Pro admin workflow.
 - [Requests and routes](references/http.md) for application endpoints, REST, and typed controller dependencies.
 - [Jobs and queues](references/jobs.md) for scheduling work after a successful save.
-- For public inquiry forms, use the companion [`typerocket-v7-frontend-forms` skill](../typerocket-v7-frontend-forms/SKILL.md).
-- For visual field choices and responsive form layouts, use the companion [`typerocket-v7-admin-ui` skill](../typerocket-v7-admin-ui/SKILL.md).
+- For public inquiry forms, use the companion `typerocket-v7-frontend-forms` skill when installed. [Frontend forms](https://typerocket.com/docs/v7/front-end-mode/#section-front-end-forms)
+- For visual field choices and responsive form layouts, use the companion `typerocket-v7-admin-ui` skill when installed. [Fields](https://typerocket.com/docs/v7/field-types/)
 - For Builder sections and thumbnails, use the companion `typerocket-v7-page-builder` and `typerocket-v7-builder-tiles` skills.
 
 ## When the feature requires Pro

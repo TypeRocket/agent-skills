@@ -14,7 +14,7 @@ If the project or request has no storage decision, ask how staff should receive 
 - A **private post type** fits an inbox that should use the normal WordPress list and edit workflow. Use the project’s TypeRocket post type and model conventions, keep the type out of public queries and public REST, and restrict inbox access to the relevant role. Store extra fields as post metadata as appropriate. This uses the existing WordPress schema.
 - A **custom table** fits an independent workflow, structured filtering, or dedicated indexes and retention. Use a TypeRocket base model and a Galaxy migration owned by the app or plugin. Generate it with the project’s `php galaxy make:migration create_inquiries_table` entry point. Match column lengths and indexes to validation and expected queries, use `{!!prefix!!}` for a WordPress-prefixed table, and test `php galaxy migrate up` against an isolated database. Include the migration in the deployment. Handle an existing inbox and its historical data explicitly if moving storage. Core supports models and migrations. A Pro admin table is a separate decision.
 
-[Custom resources](../typerocket-v7/references/custom-resources.md) · [Galaxy migrations](https://typerocket.com/docs/v7/migrations/)
+[Models](https://typerocket.com/docs/v7/models/) · [Galaxy migrations](https://typerocket.com/docs/v7/migrations/)
 
 ## Wire the public submission
 

@@ -20,7 +20,7 @@ description: Build or update TypeRocket v7 Page Builder components and reusable 
 
 Read [Component implementation](references/component.md) for a v7 class and view example, registration, field paths, and Pro boundaries.
 
-Use the companion [`typerocket-v7-admin-ui` skill](../typerocket-v7-admin-ui/SKILL.md) for visual options such as palette and alignment, and for laying out related fields within a tab.
+Use the companion `typerocket-v7-admin-ui` skill when installed for visual options such as palette and alignment, and for laying out related fields within a tab. [TypeRocket tabs](https://typerocket.com/docs/v7/tabs/)
 
 ## Verify in the editor and on the page
 
