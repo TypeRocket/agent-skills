@@ -24,6 +24,47 @@ Use `onValidateSave()` and `TypeRocket\Utility\Validator` for custom server-side
 
 For standalone TypeRocket admin CRUD, use `validate(true)->redirectWithErrorsIfFailed()` in the write action if the form should reload with errors and its submitted values. Keep the allowed write payload explicit. Sanitize plain-text values and escape text, attributes, and URLs where rendered. [TypeRocket validator](https://typerocket.com/docs/v7/validator/) · [Controllers](https://typerocket.com/docs/v7/controllers/)
 
+## Plugin-owned templates
+
+Keep WordPress's native post type and term URLs for public content. Register the resource on `typerocket_loaded` with its slug, supported features, and archive argument. Use files in the companion plugin for the templates. Put small entry files under `templates/` and keep the queries, access checks, and view data in a controller in your own namespace.
+
+In the main plugin file, these mappings connect a TypeRocket post type and its taxonomy to files in the companion plugin. Use the `archive` key for term pages. The `__DIR__` in this example is the companion plugin root.
+
+```php
+$postType->setTemplates([
+    'single' => __DIR__ . '/templates/single-staff.php',
+    'archive' => __DIR__ . '/templates/archive-staff.php',
+]);
+
+$taxonomy->setTemplates([
+    'archive' => __DIR__ . '/templates/department.php',
+]);
+```
+
+Check the installed Core with an empty archive before using the post type `archive` mapping. Some Open builds try to find a post before selecting that template. When targeting those builds, remove the post type `archive` line and install this scoped filter from the same registration callback. The example uses `Staff::POST_TYPE` for the plugin's real post type ID. Keep priority `0` so the host's template router can take precedence.
+
+```php
+add_filter('archive_template', static function ($template) {
+    return is_post_type_archive(Staff::POST_TYPE)
+        ? __DIR__ . '/templates/archive-staff.php'
+        : $template;
+}, 0);
+```
+
+Have each entry file call the relevant controller and render its returned View once. Use an absolute path with `tr_view($path, $data)->setEngine(\TypeRocket\Template\TemplateEngine::class)` for a plain PHP view in the companion plugin. On a classic theme, call `get_header()` and `get_footer()` in that view. For a block theme, use and test the theme's block-template integration to retain its Site Editor template parts. [WordPress template hierarchy](https://developer.wordpress.org/themes/templates/template-hierarchy/) · [TypeRocket views](https://typerocket.com/docs/v7/views/)
+
+When a site's installed Core exposes `setTemplateRoutes()` and `setTemplateRoute()` and its `TemplateRouter` service is enabled, bind the existing controller actions explicitly on `typerocket_loaded`. Explicit class bindings keep resolution within the plugin's namespace. Matching controller routes take precedence over the file mappings. The file mappings remain available for installations without the service.
+
+```php
+$postType->setTemplateRoutes(
+    [StaffDirectoryController::class, 'single'],
+    [StaffDirectoryController::class, 'archive'],
+);
+$taxonomy->setTemplateRoute([StaffDirectoryController::class, 'department']);
+```
+
+Use the post or term already resolved by WordPress in each controller. Keep scheduled and draft items out of public lists and respect post passwords in custom views. Apply explicit post type and status constraints when a term is shared across resources. After activation and deactivation, schedule a rewrite refresh for the routes your plugin adds or removes.
+
 ## Custom routes
 
 Attach the route callback directly to `typerocket_routes` from the bootstrap so it runs when the route collection is ready. Use an explicit controller class and method. `setHandler()` is for the registered resource and does not register a public URL. Use a read-only GET for a feed or similar derived view. Routing must be enabled for this hook, and the host must send pretty URLs through WordPress. Keep native archives available when useful. To match a file-like URL such as `reading-room/catalog.json`, escape the dot in the route pattern. [Routes](https://typerocket.com/docs/v7/routes/) · [Startup hooks](https://typerocket.com/docs/v7/wordpress-hooks/)

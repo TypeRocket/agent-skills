@@ -20,6 +20,7 @@ For new TypeRocket application code, check the relevant guide and installed API 
 | --- | --- |
 | Admin UI for fields, pickers, repeatable groups, or a grid | Check the [field catalog](https://typerocket.com/docs/v7/field-types/) and existing `tr_form()` integration. Reuse its components and established naming. |
 | Content or taxonomy with TypeRocket fields | Use `tr_post_type()` or `tr_taxonomy()` for new TypeRocket-managed resources. Extend an existing resource in its editor and trace the save owner. |
+| A public post type or term template owned by a WordPress plugin | Use the companion plugin's [template registration](../typerocket-v7-companion-plugin/references/resources-and-handlers.md#plugin-owned-templates). Use WordPress's native resource URLs and check the installed Core before choosing controller routing. |
 | Grouped values and resource-specific saves | Map the form, submitted path, validation, model, and controller. Use the built-in save flow for ordinary metadata. |
 | Custom-table CRUD in the admin | Use the TypeRocket model and migration APIs for storage. Check the Pro Custom Resources recipe for related admin screens with the Pro table UI. |
 | An application URL or resource request | Start with TypeRocket routes, requests, responses, and its existing REST integration. Keep WordPress REST when clients already depend on it. |
