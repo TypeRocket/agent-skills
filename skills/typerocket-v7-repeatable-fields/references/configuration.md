@@ -18,7 +18,7 @@ $buttons = $form->repeater('Buttons')
 echo $buttons;
 ```
 
-For longer rows, pass a `tr_tabs()` object to `setFields()` or place it inside `$form->fieldset()`. Keep frequently edited fields in the first tab. Use `confirmRemove()`, `hideMove()`, or `hideClear()` when the collection's workflow calls for those controls. If a row genuinely owns another list, pass a second Repeater as one of its fields. For example, a schedule can have day rows with session rows inside them. [Repeaters](https://typerocket.com/docs/v7/field-types/#section-repeaters) · [Tabbed Repeater rows](https://typerocket.com/docs/v7/tabs/#section-tab-for-repeaters-tabbed-buttons)
+For longer rows, pass a `tr_tabs()` object to `setFields()` or place it inside `$form->fieldset()`. Keep frequently edited fields in the first tab. Use `confirmRemove()`, `hideMove()`, or `hideClear()` when the collection's workflow calls for those controls. If a row genuinely owns another list, pass a second Repeater as one of its fields. For example, a schedule can have day rows with session rows inside them. [Repeaters](https://typerocket.com/docs/v7/field-repeater/) · [Tabbed Repeater rows](https://typerocket.com/docs/v7/tabs/#section-tab-for-repeaters-tabbed-buttons)
 
 ## Matrix for a mix of component types
 
@@ -67,7 +67,7 @@ echo $form->matrix('Event Details')
     ->setOptions(['my_events_hours', 'my_events_contact']);
 ```
 
-These example classes define admin fields. For public output, implement each component's `render()` or use the application's existing view for that component. In stock v7, Matrix uses a dropdown and supports controls such as `confirmRemove()`. Repeater's `setLimit()` belongs to Repeater, so enforce a required Matrix count at save time. [Matrix and Builder](https://typerocket.com/docs/v7/field-types/#section-matrix-and-builder) · [Component registration](https://typerocket.com/docs/v7/extension-page-builder/#section-components)
+These example classes define admin fields. For public output, implement each component's `render()` or use the application's existing view for that component. In stock v7, Matrix uses a dropdown and supports controls such as `confirmRemove()`. Repeater's `setLimit()` belongs to Repeater, so enforce a required Matrix count at save time. [Matrix](https://typerocket.com/docs/v7/field-matrix/) · [Builder](https://typerocket.com/docs/v7/field-builder/) · [Component registration](https://typerocket.com/docs/v7/extension-page-builder/#section-components)
 
 ## Preserve storage and verification
 

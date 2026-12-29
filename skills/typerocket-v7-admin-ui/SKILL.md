@@ -9,6 +9,8 @@ Work in the existing TypeRocket form or Builder tab. Keep its form binding, nest
 
 ## Pick the control that communicates the choice
 
+Before drawing a custom picker or styling a new control, check the [v7 field selection guide](../typerocket-v7/references/field-selection.md). A Pro Button Group, Icon picker, Image Position control, or Swatches field may already fit the editing task. Use the appropriate Core control when it meets the requirements.
+
 | Choice | Prefer |
 | --- | --- |
 | Text alignment | A compact radio group with the WordPress text-alignment glyphs. Offer only alignments the view implements. |

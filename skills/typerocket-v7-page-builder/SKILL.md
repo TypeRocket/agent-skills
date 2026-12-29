@@ -9,7 +9,7 @@ description: Build or update TypeRocket v7 Page Builder components and reusable 
 
 - Check the running TypeRocket version, edition, and application configuration. Confirm the Page Builder extension or Builder field used by the target editor. Core supplies `TypeRocket\Template\Component`, the Builder field, and the Page Builder extension. Pro's `TypeRocket\Pro\Template\AdvancedComponent` adds naming and cloning. Page Builder Plus is a separate Pro extension for reusable Blocks and revisions.
 - Inspect a nearby section for its component namespace, registered key, form fields, view directory, frontend styles, and tile conventions. Preserve registered keys and saved field names on existing sections. A Builder stores each instance under its row key and component key, so moving a field into a different saved group requires a data compatibility plan.
-- Choose a named section with a clear purpose. A feature section might have a headline, copy, image, and calls to action. Use the controls that section needs and follow the site's shared buttons, typography, spacing, and image behavior.
+- Choose a named section with a clear purpose. A feature section might have a headline, copy, image, and calls to action. Use the controls that section needs and follow the site's shared buttons, typography, spacing, and image behavior. Check the [field selection guide](../typerocket-v7/references/field-selection.md) for media pickers, image placement, and other built-in editor controls before creating your own.
 
 ## Implement the section
 

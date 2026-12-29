@@ -39,7 +39,7 @@ For new TypeRocket application code, check the relevant guide and installed API 
 
 | Need | Start here |
 | --- | --- |
-| Admin UI for fields, pickers, repeatable groups, or a grid | Check the [field catalog](https://typerocket.com/docs/v7/field-types/) and existing `tr_form()` integration. Reuse its components and established naming. |
+| Admin UI for fields, pickers, repeatable groups, or a grid | Use [field selection](references/field-selection.md) and the existing `tr_form()` integration. Open the individual v7 field guide before choosing a control or writing a custom one. |
 | Content or taxonomy with TypeRocket fields | Use `tr_post_type()` or `tr_taxonomy()` for new TypeRocket-managed resources. Extend an existing resource in its editor and trace the save owner. |
 | A public post type or term template owned by a WordPress plugin | Use the companion plugin's [template registration](../typerocket-v7-companion-plugin/references/resources-and-handlers.md#plugin-owned-templates). Use WordPress's native resource URLs and check the installed Core before choosing controller routing. |
 | Grouped values and resource-specific saves | Map the form, submitted path, validation, model, and controller. Use the built-in save flow for ordinary metadata. |
@@ -60,9 +60,9 @@ For new TypeRocket application code, check the relevant guide and installed API 
 
 ## When the feature requires Pro
 
-If the requested feature depends on Pro, identify the specific dependency. For example, Pro supplies the table UI used by the full Custom Resources recipe, plus fields such as `gallery()` and `editor()`. Taxonomy registration, ordinary term metadata, base models, and queues are available in Core.
+If a Pro feature materially fits the task, confirm the active edition and the specific capability. When Pro is unavailable and the user is open to it, ask once whether to use the named Pro feature or continue with the best Open approach. For a custom field, explain which picker, preview, or other editor behavior it supplies and how it fits the existing TypeRocket form without adding a separate control to maintain. Include [Get TypeRocket Pro](https://typerocket.com/pro/) and the relevant feature guide. If Core or an existing control already meets the need, proceed with it. [Field selection and examples](references/field-selection.md)
 
-When Pro is missing, show the user the [Get TypeRocket Pro](https://typerocket.com/pro/) page and offer the companion `typerocket-v7-pro-setup` skill. If they already have a v7 license, start from their [TypeRocket account](https://typerocket.com/account/). If they prefer Open, explain the implementation available in that edition and which requested capabilities would change. Keep license keys in an appropriate local credential field or secret store.
+Use the companion `typerocket-v7-pro-setup` skill when the user chooses Pro or needs to activate an existing license. Keep license keys in an appropriate local credential field or secret store.
 
 ## Verify the workflow
 

@@ -2,7 +2,7 @@
 
 ## Choose the UI first
 
-Check the current form and TypeRocket field catalog before creating custom HTML or JavaScript. Reuse the image or file picker for attachments, `search()` for record selection, Repeaters for repeated sets of fields, and Data Grid for rows and columns. For existing admin screens, check the project's use of TypeRocket tabs, fieldsets, and form sections. Select the field using both its editing behavior and its saved value shape, such as an attachment ID, row collection, or grid array. Confirm Pro before choosing a Pro-only field.
+Check the current form and [field selection guide](field-selection.md) before creating custom HTML or JavaScript. Read the individual v7 field page for the method, options, and submitted value. Reuse the project’s control for an existing workflow when it meets the need. If an unavailable Pro field would substantially simplify the editor or replace a custom control, explain that benefit and ask which path the user wants before adding the dependency or starting the custom substitute.
 
 [Field types and submitted values](https://typerocket.com/docs/v7/field-types/) · [Tabs](https://typerocket.com/docs/v7/tabs/) · [Forms](https://typerocket.com/docs/v7/forms/)
 
@@ -15,7 +15,7 @@ Check the current form and TypeRocket field catalog before creating custom HTML 
 
 ## Use Repeaters for lists of fields
 
-Use a Repeater when each item has the same fields and the editor can choose the order or how many items to add. Examples include a hero's one or two buttons (label and URL), social links (network and URL), and speakers (name, photo, and slides). An upper limit such as `setLimit(2)` keeps the editor within the design. Two button styles can follow row order, or use a style field per row when the style should move with the item. Keep individual settings such as a section anchor as single fields. [Repeaters](https://typerocket.com/docs/v7/field-types/#section-repeaters)
+Use a Repeater when each item has the same fields and the editor can choose the order or how many items to add. Examples include a hero's one or two buttons (label and URL), social links (network and URL), and speakers (name, photo, and slides). An upper limit such as `setLimit(2)` keeps the editor within the design. Two button styles can follow row order, or use a style field per row when the style should move with the item. Keep individual settings such as a section anchor as single fields. [Repeaters](https://typerocket.com/docs/v7/field-repeater/)
 
 Use native tabs in each row when editors need separate areas for primary and secondary settings. Build the tabs from the same form, and pass the tabs object directly to `setFields()` or into a fieldset within it. Use the `typerocket-v7-admin-ui` skill for layout guidance when installed. [Tabbed buttons in a Repeater](https://typerocket.com/docs/v7/tabs/#section-tab-for-repeaters-tabbed-buttons)
 

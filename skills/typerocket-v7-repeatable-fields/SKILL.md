@@ -19,7 +19,7 @@ When a requirement mentions a list, a repeatable item, an optional second item, 
 
 - For a Repeater, build the row's fields from the same form and pass them to `setFields()`. Give rows a meaningful `setTitle()`. Set a `setLimit()` where the editor or design calls for it. Put infrequent row settings in tabs or a fieldset when it helps.
 - For a Matrix, define each type as a `TypeRocket\Template\Component`, using `$this->form()` inside `fields()`. Register stable component keys and give the field a component group or an explicit list via `setOptions()`. Keep the set of selectable types as small as the task allows.
-- Repeater and Matrix are available in Core. Check the installed edition and component features before relying on clone, naming, or Pro-only subfields.
+- Repeater and Matrix are available in Core. Check the installed edition and component features before relying on clone or naming. Use the [field selection guide](../typerocket-v7/references/field-selection.md) when choosing a field inside a row or component.
 - Use a group before building the fields when the collection belongs under a group. Preserve existing field names, component keys, row order, and stored values when changing an editor. Treat generated row keys as identifiers, and keep the stored order when rendering.
 - Enforce required values, maximum counts, and allowed component types in the actual save handler when they are business rules. The Repeater's editor limit and the Matrix's picker guide editing.
 
