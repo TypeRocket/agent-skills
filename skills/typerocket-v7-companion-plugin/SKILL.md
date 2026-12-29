@@ -7,6 +7,8 @@ description: Extend an existing TypeRocket v7 WordPress plugin install from an i
 
 Use the active TypeRocket v7 runtime. Your plugin or theme owns its bootstrap, Composer PSR-4 namespace, models, controllers, views, and schema. Leave the site's app namespace, override folders, TypeRocket package, and existing configuration in place. Build the baseline with Open APIs. On sites that already have Pro, use available Pro features when they fit the request and preserve the existing implementation. Check the edition before making Pro a dependency.
 
+Start with `wp typerocket inspect site --format=json` to confirm the host runtime, edition, and override paths. Use the resource and component reports to find registrations and loaded services before deciding where to integrate. WP-CLI can run these reports on a plugin install with no separate Galaxy launcher once the installed Core provides the commands. [CLI inspection workflow](../typerocket-v7/references/cli-inspection.md)
+
 ## Pick the integration points
 
 | Task | Start here |

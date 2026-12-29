@@ -27,6 +27,8 @@ php -S 127.0.0.1:8888 -t wordpress server.php
 
 4. Check WordPress admin access and confirm the installed Composer package versions. A fresh starter installs `typerocket/core`. When the site needs Pro, use the companion `typerocket-v7-pro-setup` skill to install the package, publish the extension, and verify access to the Pro feature.
 
+After WordPress boots, run `php galaxy inspect:site --format=json` from the application root. Check the site URL, edition, and effective paths before running generators or migrations. The WP-CLI equivalent from the root is `wp --path=wordpress typerocket inspect site --format=json`. [CLI inspection workflow](../typerocket-v7/references/cli-inspection.md)
+
 ## Add application code
 
 Use the existing application-owned theme or plugin integration. In a clean root sandbox, a small MU plugin under `wordpress/wp-content/mu-plugins/` can register features on `typerocket_loaded`. Keep models and controllers in the starter's configured application namespace under `app/`. Verify the intended database and WordPress bootstrap before running migrations or testing a write. [Startup hook](https://typerocket.com/docs/v7/wordpress-hooks/#section-actions-typerocketloaded)

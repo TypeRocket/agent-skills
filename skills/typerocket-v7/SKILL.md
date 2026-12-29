@@ -1,16 +1,37 @@
 ---
 name: typerocket-v7
-description: Build and extend TypeRocket v7 WordPress applications. Use for admin UI and custom fields, post types and taxonomies, grouped forms and Repeaters, custom tables, controllers, validation, requests, routes, REST, queues, and jobs.
+description: Build, inspect, and extend TypeRocket v7 WordPress applications. Use for CLI inspection, admin UI and custom fields, post types and taxonomies, grouped forms and Repeaters, custom tables, controllers, validation, requests, routes, REST, queues, and jobs.
 ---
 
 # TypeRocket v7
 
 ## Inspect the project
 
-- Confirm the TypeRocket major version and edition. Check Composer's lockfile and installed metadata for `typerocket/core` and `typerocket/professional`, or check the active Open or Pro plugin and the application's overrides. When multiple versions are installed, identify the runtime that actually loads. These instructions target v7. For a fresh Composer root site or isolated sandbox, use the companion `typerocket-v7-root-setup` skill.
+- Run `wp typerocket inspect site --format=json` on the target WordPress site when WP-CLI is available. Use its installation, edition, and effective app, config, and routes paths to identify the active runtime. Pass `--path` for a separate WordPress directory or `--url` for the target site on multisite. The Galaxy launcher fields show which files exist. On plugin installs, confirm any `galaxy-config.php` uses the intended app and config paths before running generators. [Galaxy CLI setup](https://typerocket.com/docs/v7/galaxy-cli/#section-identify-an-existing-typerocket-installation)
+- If WP-CLI is unavailable, run `php galaxy inspect:site --format=json` from the configured launcher directory. If neither report is available, check Composer's lockfile and installed metadata for `typerocket/core` and `typerocket/professional`, or check the active Open or Pro plugin and the application's overrides. For a fresh Composer root site or isolated sandbox, use the companion `typerocket-v7-root-setup` skill.
 - Identify whether a WordPress theme, a WordPress plugin, or the Composer root application owns the feature. Locate its code and follow its namespace and load hooks. [Project layout and bootstraps](references/project-layout.md)
 - Trace the existing UI, record, save handler, and endpoint before extending them. Keep post type IDs, field names, stored value shapes, and public URLs compatible.
 - Treat Open as the baseline until Pro is confirmed. In the v7 docs, a standalone `!!` marks a Pro article. A heading ending in ` - !!` marks a Pro section. Check the actual dependency of the feature you plan to use. [TypeRocket v7 docs](https://typerocket.com/docs/v7/)
+
+### CLI reports
+
+Use these read-only commands on the target site. Add `--format=json` to any command. Run the post type, taxonomy, or TypeRocket admin page command without an argument to discover keys and slugs. Pass a key or slug to inspect its registration, class bindings, template overrides, or admin method mappings. These reports reflect the current CLI request. [How to interpret the reports](references/cli-inspection.md)
+
+| Report | WP-CLI | Galaxy |
+| --- | --- | --- |
+| Installation and effective paths | `wp typerocket inspect site` | `php galaxy inspect:site` |
+| All registered post types | `wp typerocket inspect post-type` | `php galaxy inspect:post-type` |
+| Posts post type | `wp typerocket inspect post-type post` | `php galaxy inspect:post-type post` |
+| All registered taxonomies | `wp typerocket inspect taxonomy` | `php galaxy inspect:taxonomy` |
+| Categories taxonomy | `wp typerocket inspect taxonomy category` | `php galaxy inspect:taxonomy category` |
+| Sample Page on a default install, ID 2 | `wp typerocket inspect page 2` | `php galaxy inspect:page 2` |
+| All declared TypeRocket admin pages | `wp typerocket inspect admin-page` | `php galaxy inspect:admin-page` |
+| TypeRocket UI admin page | `wp typerocket inspect admin-page typerocket_ui_register` | `php galaxy inspect:admin-page typerocket_ui_register` |
+| TypeRocket HTTP routes | `wp typerocket inspect routes` | `php galaxy route:list` |
+| Loaded TypeRocket services | `wp typerocket inspect services` | `php galaxy service:list` |
+| Loaded TypeRocket extensions | `wp typerocket inspect extensions` | `php galaxy extension:list` |
+
+If `composer.multiple_installations` is true, Core or Professional was detected at multiple paths. Compare the `loaded` entries in `composer.packages` with the intended runtime. A copy can be on disk without loading. If multiple copies try to load, load order can change which version runs or cause a plugin to skip setup. [CLI report examples and column definitions](https://typerocket.com/docs/v7/cli-inspection/)
 
 ## Choose the TypeRocket building block
 
