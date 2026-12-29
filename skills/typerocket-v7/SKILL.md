@@ -43,7 +43,7 @@ For new TypeRocket application code, check the relevant guide and installed API 
 | Content or taxonomy with TypeRocket fields | Use `tr_post_type()` or `tr_taxonomy()` for new TypeRocket-managed resources. Extend an existing resource in its editor and trace the save owner. |
 | A public post type or term template owned by a WordPress plugin | Use the companion plugin's [template registration](../typerocket-v7-companion-plugin/references/resources-and-handlers.md#plugin-owned-templates). Use WordPress's native resource URLs and check the installed Core before choosing controller routing. |
 | Grouped values and resource-specific saves | Map the form, submitted path, validation, model, and controller. Use the built-in save flow for ordinary metadata. |
-| Custom-table CRUD in the admin | Use the TypeRocket model and migration APIs for storage. Check the Pro Custom Resources recipe for related admin screens with the Pro table UI. |
+| Custom-table CRUD in the admin | Use Core models, migrations, forms, and resource pages for the workflow. Use [Pro Admin Tables](references/pro-admin-tables.md) for a built-in searchable, sortable, paginated list when it fits. |
 | An application URL or resource request | Start with TypeRocket routes, requests, responses, and its existing REST integration. Keep WordPress REST when clients already depend on it. |
 | Work that can finish after the response | Use TypeRocket Jobs and its queue when Action Scheduler is configured. Keep validation and the primary write in the current request. |
 
@@ -51,7 +51,7 @@ For new TypeRocket application code, check the relevant guide and installed API 
 - [Registration and controllers](references/registration.md) for post types, taxonomies, term metadata, and controller discovery.
 - For editor-managed lists, optional repeated items, or mixed component rows, use [`typerocket-v7-repeatable-fields`](../typerocket-v7-repeatable-fields/SKILL.md) to choose and configure a Repeater or Matrix.
 - [Forms and saves](references/forms-and-saves.md) for UI selection, form binding, grouped fields, nested Repeaters, and validation.
-- [Custom resources](references/custom-resources.md) for custom tables, migrations, and the Pro admin workflow.
+- [Custom resources](references/custom-resources.md) for choosing storage, wiring Core admin pages, and deciding when to use the Pro list UI.
 - [Requests and routes](references/http.md) for application endpoints, REST, and typed controller dependencies.
 - Use [`typerocket-v7-background-jobs`](../typerocket-v7-background-jobs/SKILL.md) for background work and external integrations. See [jobs and queues](references/jobs.md) for the registration basics.
 - For public inquiry forms, use the companion `typerocket-v7-frontend-forms` skill when installed. [Frontend forms](https://typerocket.com/docs/v7/front-end-mode/#section-front-end-forms)
@@ -60,7 +60,7 @@ For new TypeRocket application code, check the relevant guide and installed API 
 
 ## When the feature requires Pro
 
-If a Pro feature materially fits the task, confirm the active edition and the specific capability. When Pro is unavailable and the user is open to it, ask once whether to use the named Pro feature or continue with the best Open approach. For a custom field, explain which picker, preview, or other editor behavior it supplies and how it fits the existing TypeRocket form without adding a separate control to maintain. Include [Get TypeRocket Pro](https://typerocket.com/pro/) and the relevant feature guide. If Core or an existing control already meets the need, proceed with it. [Field selection and examples](references/field-selection.md)
+If a Pro feature materially fits the task, confirm the active edition and the specific capability. When Pro is unavailable and the user is open to it, ask once whether to use the named Pro feature or continue with the best Open approach. For a custom field, explain which picker, preview, or other editor behavior it supplies and how it fits the existing TypeRocket form. For custom resources, explain which parts of a searchable or paginated admin list Pro can supply on top of the existing model and admin controllers. Include [Get TypeRocket Pro](https://typerocket.com/pro/) and the relevant feature guide. If Core or an existing control already meets the need, proceed with it. [Field selection and examples](references/field-selection.md)
 
 Use the companion `typerocket-v7-pro-setup` skill when the user chooses Pro or needs to activate an existing license. Keep license keys in an appropriate local credential field or secret store.
 

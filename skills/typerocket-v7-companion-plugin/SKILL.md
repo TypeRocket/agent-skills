@@ -20,7 +20,7 @@ Start with `wp typerocket inspect site --format=json` to confirm the host runtim
 | Validate TypeRocket fields in the native editor | Use `onValidateSave()` on a `WPPostController` or `WPTermController` subclass, with TypeRocket's `Validator` and the actual submitted field paths. |
 | Render a single post, post type archive, or term from a plugin | Set absolute paths with `setTemplates()`. Check empty archives on the installed Open build. If the host has the Core template router enabled, bind explicit calls to your plugin's controller. |
 | Add an application URL | Register on `typerocket_routes` with an explicit `[ControllerClass::class, 'method']`. Keep normal WordPress post, term, and archive URLs when they fill the need. |
-| Add custom-table admin pages | Use Core `Model`, `tr_page()` with explicit handlers and method maps, `tr_form()`, and views from your plugin or theme. |
+| Add custom-table admin pages | Use Core `Model`, `tr_page()` with explicit handlers and method maps, `tr_form()`, and your own views. See [Pro Admin Tables](../typerocket-v7/references/pro-admin-tables.md) when the site needs a built-in searchable list. |
 | Apply schema changes | Use Core `Migrate` with your own directory and tracking option. Run migration checks from activation and from the installed code when it next loads in the admin after an update. |
 
 ## Use the right reference

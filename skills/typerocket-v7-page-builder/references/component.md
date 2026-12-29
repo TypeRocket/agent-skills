@@ -60,6 +60,23 @@ class FeatureSection extends Component
 
 Each tab takes its own field objects built with the component's supplied form. TypeRocket handles the Builder row group. The TypeRocket.com Feature component follows the same frontend handoff and uses Content, Buttons, and Design tabs. Its theme-specific `class_names()` wrapper calls `tr_class_names()`. [Tabs](https://typerocket.com/docs/v7/tabs/)
 
+## Add a color scheme field
+
+For preset palettes in a Builder section on Pro, use `swatches()` with the component’s own form. Replace the sample hex pairs with the actual surface and foreground or accent colors the view renders. Keep the scheme choice in the Design tab. Add it alongside any existing Design controls.
+
+```php
+$form = $this->form();
+$colorScheme = $form->swatches('Color Scheme')->setOptions([
+    'Light' => ['#f7f4ee', '#27231f'],
+    'Dark' => ['#27231f', '#f7f4ee'],
+    'Forest' => ['#21382b', '#f7f4ee'],
+])->setDefault('light');
+```
+
+Include `$colorScheme` in the existing Design tab’s field array. The example stores `light`, `dark`, or `forest` under `$data['color_scheme']`. Swatches derives its submitted keys from the labels. Compare those generated keys with existing saved values before replacing an older control or relabelling an option. If they differ, add a compatible read path or migrate the stored keys deliberately. In the view, map the selected key to an existing CSS class and use the project’s default scheme when the value is missing.
+
+On Open, use a labelled `select()` or visual radio options mapped to the same keys. For a two-option light/dark *mode* switch with no named palette preview, Pro’s `buttonGroup('Color Mode', false)->colorModes()` provides the matching sun and moon controls. Verify two instances of the same component can save and reload different choices. [Swatches](https://typerocket.com/docs/v7/field-swatches/) · [Button Group presets](https://typerocket.com/docs/v7/field-button-group/)
+
 ## Use a Repeater for calls to action
 
 Choose a Repeater when each item has the same fields and editors should be able to add, remove, or reorder those items. Hero buttons, social links, feature cards, and testimonials each fit that pattern. A hero with up to two buttons is still a list. Use `setLimit(2)` to cap the editor, and let the first complete button render as primary and the next as secondary. If a style must stay with a button as it moves, add a style selector to each row instead. Use an existing button field helper and view when the site already supplies them.

@@ -15,7 +15,8 @@ Before drawing a custom picker or styling a new control, check the [v7 field sel
 | --- | --- |
 | Text alignment | A compact radio group with the WordPress text-alignment glyphs. Offer only alignments the view implements. |
 | Image position or layout alignment | A radio group with WordPress image or layout glyphs that show what moves. When a glyph cannot describe the resulting arrangement, use small diagrams of the actual layouts. |
-| Color scheme | Named split swatches showing the actual surface and foreground or accent. Keep the names visible. Use a selected border or check as well as the colors. |
+| Named color schemes or theme palettes | Use [Pro Swatches](https://typerocket.com/docs/v7/field-swatches/) when the active form provides it. Show two real scheme colors and keep the names visible. On Open, use a labelled select or visual radios with the same stored keys. |
+| Light or dark mode | Use the [Pro Button Group color modes preset](https://typerocket.com/docs/v7/field-button-group/) when the choice is specifically light or dark. Use Core radios when Open is the target. |
 | A large list or choices that need text to make sense | The existing TypeRocket select or labelled radios. Keep media pickers and long copy fields as their usual controls. |
 
 Check [WordPress Dashicons](https://developer.wordpress.org/resource/dashicons/) first in classic admin screens. Examples include `editor-alignleft`, `editor-aligncenter`, and `editor-alignright` for text; `align-left`, `align-center`, and `align-right` describe image or block positioning. Use [`@wordpress/icons`](https://developer.wordpress.org/block-editor/reference-guides/packages/packages-icons/) when the screen already uses the WordPress component or build stack. Verify the glyph meaning in the target editor. Use existing admin assets or locally bundled artwork and keep them scoped to the editor that uses them.
